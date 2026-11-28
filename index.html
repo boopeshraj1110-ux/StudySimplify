@@ -32,7 +32,6 @@ let parts={},current='simple';function organize(){let topic=document.getElementB
 
   <div id="studyResult" style="margin-top:20px;white-space:pre-wrap"></div>
 </section>
-
 <script>
 async function studySimplify() {
   const topic = document.getElementById("studyTopic").value.trim();
@@ -43,6 +42,21 @@ async function studySimplify() {
     return;
   }
 
-  result.innerText = "StudySimplify is ready for its AI connection...";
+  result.innerHTML = `
+    <div style="padding:15px;border-radius:12px;background:#f1f5f9;color:#111">
+      <h3>Simple Explanation</h3>
+      <p>Your simplified explanation will appear here.</p>
+
+      <h3>Key Points</h3>
+      <p>Your important points will appear here.</p>
+
+      <h3>Exam Answer</h3>
+      <p>Your exam-ready answer will appear here.</p>
+
+      <h3>Quick Revision</h3>
+      <p>Your revision notes will appear here.</p>
+    </div>
+  `;
 }
-</script> </body></html>
+</script>
+</body></html>
