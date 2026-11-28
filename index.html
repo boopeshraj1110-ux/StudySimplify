@@ -1,4 +1,4 @@
-<!doctype html>
+lo<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="StudySimplify helps students understand lessons easily, summarise topics into key points, revise quickly and prepare for exams.">
 <title>StudySimplify - Understand Lessons Easily</title>
 <meta name="robots" content="index, follow">
@@ -104,6 +104,79 @@ function quickStudy(){
     <li>Write the important points about ${topic}.</li>
     <li>Give an example of ${topic}.</li>
   </ul>`;
+}
+</script>
+  
+<script src="https://js.puter.com/v2/"></script>
+
+<section id="ai-study" style="max-width:700px;margin:30px auto;padding:20px;border-radius:16px;background:#14213d;color:white">
+  <h2>✨ AI Study Assistant</h2>
+  <p>Enter any lesson or topic to understand it easily.</p>
+
+  <textarea id="studyTopic" placeholder="Enter your topic or paste your lesson here..." style="width:100%;min-height:150px;padding:12px;border-radius:10px;box-sizing:border-box"></textarea>
+
+  <button id="studyButton" onclick="studySimplify()" style="margin-top:12px;padding:12px 20px;border:0;border-radius:10px;background:#60a5fa;color:#102030;font-weight:bold;cursor:pointer">
+    ✨ Simplify My Topic
+  </button>
+
+  <div id="studyResult" style="margin-top:20px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere"></div>
+</section>
+
+<script>
+async function studySimplify() {
+  const topic = document.getElementById("studyTopic").value.trim();
+  const result = document.getElementById("studyResult");
+  const button = document.getElementById("studyButton");
+
+  if (!topic) {
+    result.textContent = "Please enter a lesson or topic first.";
+    return;
+  }
+
+  button.disabled = true;
+  result.textContent = "✨ AI is preparing your study guide...";
+
+  try {
+    const response = await puter.ai.chat(
+      `You are StudySimplify, a helpful educational assistant.
+
+Explain the following topic for a student in simple, easy-to-understand language.
+
+Topic:
+${topic}
+
+Organize your response into these sections:
+
+1. SIMPLE EXPLANATION
+Explain the topic in easy language with examples.
+
+2. KEY POINTS
+List the most important facts and concepts.
+
+3. EXAM-READY ANSWER
+Write a clear answer suitable for school exams.
+
+4. QUICK REVISION
+Give short notes for last-minute revision.
+
+5. PRACTICE QUESTIONS
+Create 5 useful questions with answers.
+
+Make the response accurate, student-friendly and well-organized.`,
+      {
+        model: "openai/gpt-5.4-nano"
+      }
+    );
+
+    result.textContent =
+      response?.message?.content ??
+      (typeof response === "string" ? response : JSON.stringify(response));
+
+  } catch (error) {
+    result.textContent = "Something went wrong. Please try again.\n" + error.message;
+  } finally {
+    button.disabled = false;
+  }
 }
 </script>
 </body></html>
