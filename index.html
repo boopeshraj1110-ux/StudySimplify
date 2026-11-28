@@ -71,41 +71,6 @@ Create Study Guide
 
 <div id="quickResult" style="margin-top:20px;line-height:1.7"></div>
 </section>
-
-<script>
-function quickStudy(){
-  const topic = document.getElementById("quickTopic").value.trim();
-  const result = document.getElementById("quickResult");
-
-  if(!topic){
-    result.innerHTML = "Please enter a topic first.";
-    return;
-  }
-
-  result.innerHTML = `
-  <h3>📖 ${topic}</h3>
-  <h4>🧠 Understand</h4>
-  <p>Study the topic: ${topic}. Identify its definition, main ideas, examples and applications.</p>
-  <h4>⭐ Key Points</h4>
-  <ul>
-    <li>Definition of ${topic}</li>
-    <li>Main concepts and principles</li>
-    <li>Important facts and examples</li>
-    <li>Applications and uses</li>
-  </ul>
-  <h4>📝 Exam Preparation</h4>
-  <p>Write an introduction, explain the important points and add an example or diagram if needed.</p>
-  <h4>⚡ Quick Revision</h4>
-  <p>Revise the definition, key terms, main concepts and examples of ${topic}.</p>
-  <h4>❓ Practice Questions</h4>
-  <ul>
-    <li>What is ${topic}?</li>
-    <li>Explain the main concepts of ${topic}.</li>
-    <li>Write the important points about ${topic}.</li>
-    <li>Give an example of ${topic}.</li>
-  </ul>`;
-}
-</script>
   
 <script src="https://js.puter.com/v2/"></script>
 
