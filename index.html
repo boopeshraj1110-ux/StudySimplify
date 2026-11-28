@@ -18,4 +18,31 @@
 <footer id="about"><div>🏆 <strong>Your Success is Our Goal!</strong></div><div>StudySimplify — Your Free Study Companion</div></footer>
 <script>
 let parts={},current='simple';function organize(){let topic=document.getElementById('topic').value.trim();if(!topic){alert('Please enter a topic.');return;}parts={simple:`${topic}\n\nStart by defining ${topic} in your own words. Identify what it is, why it matters, and how it works. Add examples from your textbook to make the concept easier to understand.`,key:`${topic} — Key Points\n\n• Definition and meaning\n• Main concepts and important terms\n• Key steps, features or principles\n• Examples and applications\n• Important facts to remember`,answer:`${topic} — Exam Answer Structure\n\nIntroduction: Define the topic clearly.\n\nMain explanation:\n• Explain the key concept\n• Include important details and examples\n• Use relevant terms or formulas\n\nConclusion: Summarize the main idea in one or two sentences.`,revision:`${topic} — Quick Revision\n\n• Remember the definition\n• Review the main concepts\n• Learn important terms, formulas or steps\n• Revise examples\n• Test yourself without looking at notes`,practice:`${topic} — Practice\n\n1. What is ${topic}?\n2. Explain the main idea of ${topic}.\n3. List important features or steps.\n4. Give an example related to ${topic}.\n5. Write a short note on ${topic}.`};document.getElementById('heading').textContent=topic+' — Study guide';document.getElementById('results').classList.remove('hide');render();document.getElementById('results').scrollIntoView({behavior:'smooth'});}function show(k,b){current=k;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}function render(){document.getElementById('output').textContent=parts[current]||''}function copyOutput(){navigator.clipboard?.writeText(document.getElementById('output').textContent).then(()=>alert('Copied!')).catch(()=>alert('Select and copy manually.'));}document.getElementById('topic').addEventListener('keydown',e=>{if(e.key==='Enter')organize()});
-</script></body></html>
+</script> <section id="ai-study" style="padding:20px;max-width:700px;margin:auto">
+  <h2>AI Study Assistant</h2>
+  <p>Enter a topic to understand it easily.</p>
+
+  <textarea id="studyTopic" placeholder="Enter your lesson or topic..." style="width:100%;height:150px;padding:12px;border-radius:10px"></textarea>
+
+  <br><br>
+
+  <button onclick="studySimplify()" style="padding:12px 20px;border:0;border-radius:10px;cursor:pointer">
+    Simplify Topic
+  </button>
+
+  <div id="studyResult" style="margin-top:20px;white-space:pre-wrap"></div>
+</section>
+
+<script>
+async function studySimplify() {
+  const topic = document.getElementById("studyTopic").value.trim();
+  const result = document.getElementById("studyResult");
+
+  if (!topic) {
+    result.innerText = "Please enter a topic first.";
+    return;
+  }
+
+  result.innerText = "StudySimplify is ready for its AI connection...";
+}
+</script> </body></html>
