@@ -69,79 +69,269 @@ async function studySimplify() {
 Create Study Guide
 </button>
 
-<div id="quickResult" style="margin-top:20px;line-height:1.7"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StudySimplify helps students understand lessons, summarize topics, prepare exam answers and revise easily with AI.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://boopeshraj1110-ux.github.io/StudySimplify/">
+<title>StudySimplify - AI Study Assistant</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+background:#f4f7ff;
+color:#102044;
+}
+header{
+background:#061735;
+color:white;
+padding:18px;
+}
+.brand{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+gap:12px;
+}
+.brand .logo{font-size:35px}
+.brand h1{margin:0;font-size:25px}
+.brand h1 span{color:#60a5fa}
+.brand p{margin:3px 0 0;color:#cbd5e1;font-size:13px}
+.hero{
+background:linear-gradient(135deg,#061735,#104284);
+color:white;
+padding:40px 20px;
+text-align:center;
+}
+.hero h2{font-size:36px;margin:0 0 12px}
+.hero h2 span{color:#60a5fa}
+.hero p{color:#dbeafe;line-height:1.6}
+.container{
+max-width:850px;
+margin:25px auto;
+padding:0 15px;
+}
+.card{
+background:white;
+border:1px solid #dce5f5;
+border-radius:18px;
+padding:22px;
+box-shadow:0 5px 18px #1020440c;
+}
+textarea{
+width:100%;
+min-height:150px;
+padding:15px;
+border:1px solid #d5dfef;
+border-radius:12px;
+font:inherit;
+resize:vertical;
+outline:none;
+}
+textarea:focus{border-color:#3985ff}
+button{
+background:#0759f5;
+color:white;
+padding:14px 20px;
+border:0;
+border-radius:12px;
+font:inherit;
+font-weight:700;
+cursor:pointer;
+}
+button:disabled{opacity:.6;cursor:wait}
+#studyButton{width:100%;margin-top:14px}
+.features{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:20px;
+}
+.feature{
+background:#edf3ff;
+border-radius:12px;
+padding:15px;
+}
+.feature h3{margin:0 0 7px;font-size:16px}
+.feature p{margin:0;font-size:14px;color:#52627e}
+#studyResult{
+margin-top:20px;
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+.resultBox{
+background:#f8faff;
+border:1px solid #dce5f5;
+border-radius:14px;
+padding:18px;
+white-space:pre-wrap;
+}
+footer{
+margin-top:40px;
+background:#061735;
+color:white;
+text-align:center;
+padding:25px;
+}
+footer span{color:#ffc400}
+@media(max-width:550px){
+.hero h2{font-size:30px}
+.features{grid-template-columns:1fr}
+.card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo">📘</div>
+<div>
+<h1>Study<span>Simplify</span></h1>
+<p>Learn · Revise · Excel</p>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<h2>Study <span>Smarter,</span><br>Not Harder!</h2>
+<p>Understand any topic easily.<br>
+Learn, summarise and prepare for exams with AI.</p>
 </section>
-  
+
+<main class="container">
+
+<section class="card">
+<h2>✨ AI Study Assistant</h2>
+<p>Enter a topic or paste your lesson below.</p>
+
+<textarea id="studyTopic" placeholder="Enter a topic or paste your lesson here..."></textarea>
+
+<button id="studyButton" onclick="studySimplify()">✨ Generate Study Guide</button>
+
+<div class="features">
+<div class="feature">
+<h3>💡 Simple Explanation</h3>
+<p>Understand difficult topics easily.</p>
+</div>
+<div class="feature">
+<h3>☷ Key Points</h3>
+<p>Learn the important concepts.</p>
+</div>
+<div class="feature">
+<h3>📝 Exam Answers</h3>
+<p>Prepare clear exam-ready answers.</p>
+</div>
+<div class="feature">
+<h3>🔄 Quick Revision</h3>
+<p>Revise lessons quickly.</p>
+</div>
+<div class="feature">
+<h3>🎯 Practice</h3>
+<p>Test your understanding.</p>
+</div>
+</div>
+
+<div id="studyResult"></div>
+</section>
+
+</main>
+
+<footer>
+<p>🏆 <span>Your Success is Our Goal!</span></p>
+<p>StudySimplify — Your Free Study Companion</p>
+</footer>
+
 <script src="https://js.puter.com/v2/"></script>
 
-<section id="ai-study" style="max-width:700px;margin:30px auto;padding:20px;border-radius:16px;background:#14213d;color:white">
-  <h2>✨ AI Study Assistant</h2>
-  <p>Enter any lesson or topic to understand it easily.</p>
-
-  <textarea id="studyTopic" placeholder="Enter your topic or paste your lesson here..." style="width:100%;min-height:150px;padding:12px;border-radius:10px;box-sizing:border-box"></textarea>
-
-  <button id="studyButton" onclick="studySimplify()" style="margin-top:12px;padding:12px 20px;border:0;border-radius:10px;background:#60a5fa;color:#102030;font-weight:bold;cursor:pointer">
-    ✨ Simplify My Topic
-  </button>
-
-  <div id="studyResult" style="margin-top:20px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere"></div>
-</section>
-
 <script>
-async function studySimplify() {
-  const topic = document.getElementById("studyTopic").value.trim();
-  const result = document.getElementById("studyResult");
-  const button = document.getElementById("studyButton");
+async function studySimplify(){
 
-  if (!topic) {
-    result.textContent = "Please enter a lesson or topic first.";
-    return;
-  }
+const topic=document.getElementById("studyTopic").value.trim();
+const result=document.getElementById("studyResult");
+const button=document.getElementById("studyButton");
 
-  button.disabled = true;
-  result.textContent = "✨ AI is preparing your study guide...";
+if(!topic){
+result.textContent="Please enter a topic first.";
+return;
+}
 
-  try {
-    const response = await puter.ai.chat(
-      `You are StudySimplify, a helpful educational assistant.
+button.disabled=true;
+result.innerHTML="";
+const loading=document.createElement("p");
+loading.textContent="✨ AI is preparing your study guide. Please wait...";
+result.appendChild(loading);
 
-Explain the following topic for a student in simple, easy-to-understand language.
+try{
 
-Topic:
+const response=await puter.ai.chat(
+`You are StudySimplify, an educational assistant.
+
+Help a student understand the following topic.
+
+TOPIC:
 ${topic}
 
-Organize your response into these sections:
+Create a complete and accurate study guide using these headings:
 
-1. SIMPLE EXPLANATION
-Explain the topic in easy language with examples.
+💡 SIMPLE EXPLANATION
+Explain the topic in easy language. Use examples.
 
-2. KEY POINTS
-List the most important facts and concepts.
+☷ KEY POINTS
+List the important facts and concepts.
 
-3. EXAM-READY ANSWER
-Write a clear answer suitable for school exams.
+📝 EXAM-READY ANSWER
+Give a clear answer suitable for a school examination.
 
-4. QUICK REVISION
-Give short notes for last-minute revision.
+🔄 QUICK REVISION
+Give short revision notes.
 
-5. PRACTICE QUESTIONS
-Create 5 useful questions with answers.
+🎯 PRACTICE QUESTIONS
+Create 5 questions with their answers.
 
-Make the response accurate, student-friendly and well-organized.`,
-      {
-        model: "openai/gpt-5.4-nano"
-      }
-    );
+Use clear language, proper formatting and useful explanations. Avoid generic instructions. Actually explain the topic.`,
 
-    result.textContent =
-      response?.message?.content ??
-      (typeof response === "string" ? response : JSON.stringify(response));
+{model:"openai/gpt-5.4-nano"}
+);
 
-  } catch (error) {
-    result.textContent = "Something went wrong. Please try again.\n" + error.message;
-  } finally {
-    button.disabled = false;
-  }
+let answer="";
+
+if(typeof response==="string"){
+answer=response;
+}else if(response?.message?.content){
+answer=response.message.content;
+}else if(response?.content){
+answer=response.content;
+}else{
+answer=JSON.stringify(response,null,2);
+}
+
+result.replaceChildren();
+
+const output=document.createElement("div");
+output.className="resultBox";
+output.textContent=typeof answer==="string"?answer:JSON.stringify(answer);
+result.appendChild(output);
+
+}catch(error){
+
+result.textContent="AI could not generate the answer.\nPlease try again.\n\n"+error.message;
+
+}finally{
+
+button.disabled=false;
+
+}
+
 }
 </script>
-</body></html>
+
+</body>
+</html>
